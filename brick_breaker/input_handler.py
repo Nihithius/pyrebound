@@ -100,7 +100,7 @@ class InputHandler:
     _POSIX_ARROWS = {"A": "UP", "B": "DOWN", "C": "RIGHT", "D": "LEFT"}
  
     def _read_byte(self, timeout=None):
-        """Read one byte from the fd, or None on timeout."""
+        """Read one byte from the foreD, or None on timeout."""
         if timeout is not None:
             r, _, _ = select.select([self.foreD], [], [], timeout)
             if not r:
