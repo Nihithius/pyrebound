@@ -103,7 +103,7 @@ class Game:
             title="BRICK BREAKER",
             subtitle=f"Score {self.score}/{self.total}",
             width=WIDTH * 2 + 4,
-            border_style="#03fcba",
+            border_style="#fcd703",
         )
         help_line = Text("←/→ or A/D move   Q quit", style="dim", justify="center")
         return Group(panel, help_line)
@@ -135,7 +135,7 @@ class Game:
 
     #   Live(screen=True) restores the normal screen, so print the result afterwards
         if self.state == "won":
-            console.print("[bold green]You cleared all the bricks. You win![/]")
+            console.print("[bold green]You cleared all the bricks. You win !! >>__<< [/]")
         elif self.state == "lost":
             console.print(f"[bold red]Game over.[/] You broke {self.score} bricks.")
         else:
