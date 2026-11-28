@@ -3,7 +3,7 @@
 
 # Brick-Breaker game package for Command-Line interface
 
-## Getting Bothered of typing code take a break !!
+## Getting bothered of typing code take a break !!
 
 PyRebound package is a minimal Brick Breaker game that runs in your terminal, built with [Rich](https://github.com/Textualize/rich).
 
