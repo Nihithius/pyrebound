@@ -21,7 +21,7 @@ BRICK_ROWS = 4
 PADDLE_W = 5
 TICK = 0.07        
 
-ROW_STYLES = ["red", "yellow", "green", "cyan"]
+ROW_STYLES = ["#fc0313", "#fcdf00", "#49fc03", "#1002d1"]
 
 
 class Game:
@@ -33,7 +33,6 @@ class Game:
         self.by = HEIGHT - 3
         self.dx, self.dy = 1, -1
         self.state = "playing"      # "playing" | "won" | "lost"
-        self.get_keys = InputHandler
 
     @property
     def score(self):
@@ -93,7 +92,7 @@ class Game:
                 elif (x, y) in self.bricks:
                     field.append("██", style=ROW_STYLES[(y - 1) % len(ROW_STYLES)])
                 elif y == HEIGHT - 1 and self.paddle_x <= x < self.paddle_x + PADDLE_W:
-                    field.append("▀▀", style="bold blue")  # "▀▀" -> these are just unicode blocks
+                    field.append("▀▀", style="#fc03b6")  # "▀▀" -> these are just unicode blocks
                 else:
                     field.append("  ")
             if y < HEIGHT - 1:
@@ -104,66 +103,47 @@ class Game:
             title="BRICK BREAKER",
             subtitle=f"Score {self.score}/{self.total}",
             width=WIDTH * 2 + 4,
-            border_style="white",
+            border_style="#03fcba",
         )
         help_line = Text("←/→ or A/D move   Q quit", style="dim", justify="center")
         return Group(panel, help_line)
 
-    def run(self, fps=15):
-        delay = 1 / fps
-        try:
-            while True:
-                key = self.get_keys()     
-                if key == "q":
+
+    def run(self):
+        console = Console()
+        quit_requested = False
+
+        with InputHandler() as inp, Live(self.render(), console=console, screen=True, auto_refresh=False) as live:
+            while self.state == "playing":
+                start = time.time()
+
+                for key in inp.get_keys():
+                    if key in ("LEFT", "a", "A"):
+                        self.move_paddle(-3)
+                    elif key in ("RIGHT", "d", "D"):
+                        self.move_paddle(3)
+                    elif key in ("q", "Q", "ESC"):
+                        quit_requested = True
+
+                if quit_requested:
                     break
-                if key == "left":
-                    self.move_paddle(-1)
-                elif key == "right":
-                    self.move_paddle(1)
 
                 self.step()
-                self.render()
-                time.sleep(delay)
-        except KeyboardInterrupt:
-            pass
+                live.update(self.render(), refresh=True)
 
-
-
-def main():
-    console = Console()
-    game = Game()
-    quit_requested = False
-
-    with InputHandler() as inp, Live(
-        game.render(), console=console, screen=True, auto_refresh=False
-    ) as live:
-        while game.state == "playing":
-            start = time.time()
-
-            for key in inp.get_keys():
-                if key in ("LEFT", "a", "A"):
-                    game.move_paddle(-3)
-                elif key in ("RIGHT", "d", "D"):
-                    game.move_paddle(3)
-                elif key in ("q", "Q", "ESC"):
-                    quit_requested = True
-
-            if quit_requested:
-                break
-
-            game.step()
-            live.update(game.render(), refresh=True)
-
-            time.sleep(max(0, TICK - (time.time() - start)))
+                time.sleep(max(0, TICK - (time.time() - start)))
 
     #   Live(screen=True) restores the normal screen, so print the result afterwards
-    if game.state == "won":
-        console.print("[bold green]You cleared all the bricks. You win![/]")
-    elif game.state == "lost":
-        console.print(f"[bold red]Game over.[/] You broke {game.score} bricks.")
-    else:
-        console.print("Bye!")
+        if self.state == "won":
+            console.print("[bold green]You cleared all the bricks. You win![/]")
+        elif self.state == "lost":
+            console.print(f"[bold red]Game over.[/] You broke {self.score} bricks.")
+        else:
+            console.print("Bye!")
 
 
-if __name__ == "__main__":
-    main()
+     
+
+
+
+
