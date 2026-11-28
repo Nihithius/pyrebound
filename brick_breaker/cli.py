@@ -10,10 +10,8 @@ def game_parser() -> argparse.ArgumentParser:
                         dest="start_game",action="store_true",help="Start the Brick-breaker game")
     parser.add_argument("--version",action="version",version="brick-breaker 0.1.0")
 
-
-   
-
     return parser
+
 
 def main():
     parser = game_parser()
