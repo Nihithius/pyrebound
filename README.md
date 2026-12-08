@@ -1,11 +1,11 @@
-<h1 align="center"><b>PyRebound</b></h1>
+<h1 align="center"><b>PyRebound 📦</b></h1>
 
 
-# Brick-Breaker game for Command-Line interface
+# Brick-Breaker game package for Command-Line interface
 
-Getting Bothered  of typing code take a break !!
+## Getting bothered of typing code take a break !!
 
-A minimal Brick Breaker game that runs in your terminal, built with [Rich](https://github.com/Textualize/rich).
+PyRebound package is a minimal Brick Breaker game that runs in your terminal, built with [Rich](https://github.com/Textualize/rich).
 
 One ball, one paddle, and four rows of bricks that break in a single hit. Clear them all to win.
 
@@ -165,3 +165,5 @@ Type `reset` and press Enter (macOS / Linux), or close and reopen the terminal.
 ## 📄 License
 
 This project is licensed under the MIT License. See the [LICENSE.md](LICENSE) file for details.
+
+
