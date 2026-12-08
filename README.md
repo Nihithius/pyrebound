@@ -1,5 +1,9 @@
 <h1 align="center"><b>PyRebound 📦</b></h1>
 
+<div align="center">
+<img src="pyrebound/assets/logo.png" width="300">
+</div>
+
 
 # Brick-Breaker game package for Command-Line interface
 
